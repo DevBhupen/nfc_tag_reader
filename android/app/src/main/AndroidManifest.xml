@@ -1,3 +1,59 @@
+<!-- android/app/src/main/AndroidManifest.xml -->
+<!-- NFC permissions and feature declarations -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <!-- Declare NFC hardware feature (not required allows install on non-NFC devices) -->
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="false" />
+    
+    <!-- NFC permission -->
+    <uses-permission android:name="android.permission.NFC" />
+    
+    <application
+        android:label="NFC Tag Reader"
+        android:icon="@mipmap/ic_launcher">
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            
+            <!-- Standard Flutter metadata -->
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            
+            <!-- NFC intent filter - allows app to handle NFC intents -->
+            <intent-filter>
+                <action android:name="android.nfc.action.TAG_DISCOVERED"/>
+                <action android:name="android.nfc.action.TECH_DISCOVERED"/>
+                <action android:name="android.nfc.action.NDEF_DISCOVERED"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            
+            <!-- Tech list for TECH_DISCOVERED filter -->
+            <meta-data
+                android:name="android.nfc.action.TECH_DISCOVERED"
+                android:resource="@xml/nfc_tech_filter" />
+        </activity>
+        
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>
+
+<!-- 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
         android:label="nfc_tag_reader"
@@ -42,4 +98,4 @@
             <data android:mimeType="text/plain"/>
         </intent>
     </queries>
-</manifest>
+</manifest> -->
